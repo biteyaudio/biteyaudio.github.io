@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitey Audio</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #faf9f7;
+    color: #1c1a17;
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 56px 22px 64px; }
+  header h1 { font-size: 34px; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.01em; }
+  header p { margin: 0; color: #55504a; font-size: 17px; }
+  .download {
+    display: inline-block;
+    margin: 28px 0 6px;
+    background: #1c1a17;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 13px 22px;
+    border-radius: 8px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 40px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e3ded6;
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 20px; }
+  .card p { margin: 0; color: #55504a; }
+  section.signup { margin-top: 48px; }
+  section.signup h2 { font-size: 22px; margin: 0 0 6px; }
+  section.signup p { color: #55504a; margin: 0 0 14px; }
+  .per-plugin { margin-top: 14px; font-size: 14px; color: #55504a; }
+  .per-plugin a { color: #1c1a17; }
+  footer {
+    border-top: 1px solid #e3ded6;
+    margin-top: 52px;
+    padding-top: 18px;
+    color: #77716a;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Bitey Audio</h1>
+    <p>Plugins for Mac — AU, VST3 and standalone in one installer, universal for Apple Silicon and Intel.</p>
+    <a class="download" href="RELEASE_URL">Download for Mac</a>
+  </header>
+
+  <section class="grid">
+    <article class="card">
+      <h2>PA-200</h2>
+      <p>Reverb mixer. Two input channels with EQ, spring reverb and tape echo.</p>
+    </article>
+    <article class="card">
+      <h2>DN1000</h2>
+      <p>A faithful recreation of the Yamaha PM1000 channel strip.</p>
+    </article>
+    <article class="card">
+      <h2>Sound Arc</h2>
+      <p>Channel strip modelled on a 1970s recording console channel — input, EQ and the desk's own gain law.</p>
+    </article>
+    <article class="card">
+      <h2>EKO ComputeRhythm</h2>
+      <p>The 1972 EKO ComputeRhythm rhythm machine, modelled voice by voice, with the Museo unit's alternate voicing on a switch.</p>
+    </article>
+  </section>
+
+  <section class="signup" id="signup">
+    <h2>Bitey Audio mailing list</h2>
+    <p>Release notices and updates. No other mail.</p>
+    <script async data-uid="fbe08cfa3b" src="https://bitey-plug-ins.kit.com/fbe08cfa3b/index.js"></script>
+    <p class="per-plugin">
+      Per-plugin lists:
+      <a href="https://bitey-plug-ins.kit.com/05898c2087">DN1000</a> ·
+      <a href="https://bitey-plug-ins.kit.com/58c2c9e5fe">EKO ComputeRhythm</a>
+    </p>
+  </section>
+
+  <footer>Bitey Audio</footer>
+</main>
+</body>
+</html>
