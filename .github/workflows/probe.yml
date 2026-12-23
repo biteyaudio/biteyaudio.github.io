@@ -1,0 +1,12 @@
+name: Runner probe
+on:
+  workflow_dispatch:
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "linux runner OK"
+  mac:
+    runs-on: macos-latest
+    steps:
+      - run: echo "mac runner OK"
