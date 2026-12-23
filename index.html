@@ -5,62 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bitey Audio</title>
 <style>
-  :root { color-scheme: light; }
+  :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #faf9f7;
-    color: #1c1a17;
+    background: #131110;
+    color: #ece7df;
     font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   }
-  main { max-width: 1060px; margin: 0 auto; padding: 56px 22px 64px; }
-  header h1 { font-size: 34px; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.01em; }
-  header p { margin: 0; color: #55504a; font-size: 17px; }
+  main { max-width: 880px; margin: 0 auto; padding: 64px 22px 72px; }
+  header { text-align: left; margin-bottom: 8px; }
+  header h1 {
+    font-size: 40px; margin: 0 0 10px; font-weight: 800; letter-spacing: -0.01em;
+  }
+  header h1 .accent { color: #e8a33d; }
+  header p { margin: 0; color: #a89f93; font-size: 17px; }
   .download {
     display: inline-block;
     margin: 28px 0 6px;
-    background: #1c1a17;
-    color: #fff;
+    background: #e8a33d;
+    color: #171310;
     text-decoration: none;
-    font-weight: 600;
-    padding: 13px 22px;
+    font-weight: 700;
+    padding: 13px 24px;
     border-radius: 8px;
   }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 18px;
-    margin-top: 44px;
-    align-items: start;
-  }
+  .stack { margin-top: 48px; }
   .card {
-    background: #fff;
-    border: 1px solid #e3ded6;
-    border-radius: 12px;
+    background: #1d1a17;
+    border: 1px solid #2e2a25;
+    border-radius: 14px;
     overflow: hidden;
+    margin-bottom: 26px;
   }
-  .card .media { background: #14120f; line-height: 0; }
-  .card video {
+  .card .media { background: #0c0b0a; line-height: 0; }
+  .card .media img,
+  .card .media video {
     width: 100%;
     height: auto;
     display: block;
   }
-  .card video.tall {
-    max-height: 430px;
+  .card .media .framed {
+    max-height: 560px;
     object-fit: contain;
+    margin: 0 auto;
   }
-  .card .body { padding: 18px 20px 20px; }
-  .card h2 { margin: 0 0 6px; font-size: 21px; }
-  .card .based { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: #1c1a17; }
-  .card p { margin: 0; color: #55504a; }
-  section.signup { margin-top: 52px; }
+  .card .body { padding: 20px 24px 24px; }
+  .card h2 { margin: 0 0 6px; font-size: 24px; }
+  .card .based { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #e8a33d; }
+  .card p { margin: 0; color: #b6ada0; }
+  section.signup { margin-top: 56px; }
   section.signup h2 { font-size: 22px; margin: 0 0 6px; }
-  section.signup p { color: #55504a; margin: 0 0 14px; }
-  .per-plugin { margin-top: 14px; font-size: 14px; color: #55504a; }
-  .per-plugin a { color: #1c1a17; }
+  section.signup p { color: #a89f93; margin: 0 0 14px; }
+  .per-plugin { margin-top: 14px; font-size: 14px; color: #a89f93; }
+  .per-plugin a { color: #ece7df; }
   footer {
-    border-top: 1px solid #e3ded6;
-    margin-top: 52px;
+    border-top: 1px solid #2e2a25;
+    margin-top: 56px;
     padding-top: 18px;
     color: #77716a;
     font-size: 13px;
@@ -70,17 +71,15 @@
 <body>
 <main>
   <header>
-    <h1>Bitey Audio</h1>
+    <h1>Bitey <span class="accent">Audio</span></h1>
     <p>Plugins for Mac — AU, VST3 and standalone in one installer, universal for Apple Silicon and Intel.</p>
     <a class="download" href="RELEASE_URL">Download for Mac</a>
   </header>
 
-  <section class="grid">
+  <section class="stack">
     <article class="card">
       <div class="media">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/pa200.jpg">
-          <source src="assets/pa200.mp4" type="video/mp4">
-        </video>
+        <img src="assets/pa200.jpg" alt="PA-200 plugin face">
       </div>
       <div class="body">
         <h2>PA-200</h2>
@@ -91,9 +90,7 @@
 
     <article class="card">
       <div class="media">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/dn1000.jpg">
-          <source src="assets/dn1000.mp4" type="video/mp4">
-        </video>
+        <img src="assets/dn1000.jpg" alt="DN1000 plugin face">
       </div>
       <div class="body">
         <h2>DN1000</h2>
@@ -103,9 +100,7 @@
 
     <article class="card">
       <div class="media">
-        <video class="tall" autoplay muted loop playsinline preload="metadata" poster="assets/soundarc.jpg">
-          <source src="assets/soundarc.mp4" type="video/mp4">
-        </video>
+        <img class="framed" src="assets/soundarc.jpg" alt="Sound Arc plugin face">
       </div>
       <div class="body">
         <h2>Sound Arc</h2>
@@ -116,9 +111,7 @@
 
     <article class="card">
       <div class="media">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/eko.jpg">
-          <source src="assets/eko.mp4" type="video/mp4">
-        </video>
+        <img src="assets/eko.jpg" alt="EKO ComputeRhythm plugin face">
       </div>
       <div class="body">
         <h2>EKO ComputeRhythm</h2>
