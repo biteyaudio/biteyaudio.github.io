@@ -9,62 +9,85 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #131110;
+    background:
+      radial-gradient(1100px 480px at 50% -120px, rgba(232, 163, 61, 0.13), rgba(232, 163, 61, 0) 70%),
+      #131110;
     color: #ece7df;
-    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 880px; margin: 0 auto; padding: 64px 22px 72px; }
-  header { text-align: left; margin-bottom: 8px; }
+  main { max-width: 920px; margin: 0 auto; padding: 84px 24px 80px; }
+
+  header { text-align: center; }
   header h1 {
-    font-size: 40px; margin: 0 0 10px; font-weight: 800; letter-spacing: -0.01em;
+    font-size: 58px; line-height: 1.05; margin: 0 0 14px;
+    font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase;
   }
   header h1 .accent { color: #e8a33d; }
-  header p { margin: 0; color: #a89f93; font-size: 17px; }
+  header p { margin: 0 auto; max-width: 560px; color: #a89f93; font-size: 18px; }
   .download {
     display: inline-block;
-    margin: 28px 0 6px;
+    margin: 34px 0 4px;
     background: #e8a33d;
     color: #171310;
     text-decoration: none;
     font-weight: 700;
-    padding: 13px 24px;
-    border-radius: 8px;
+    font-size: 17px;
+    padding: 15px 32px;
+    border-radius: 10px;
+    box-shadow: 0 6px 28px rgba(232, 163, 61, 0.25);
   }
-  .stack { margin-top: 48px; }
-  .card {
-    background: #1d1a17;
-    border: 1px solid #2e2a25;
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 26px;
-  }
-  .card .media { background: #0c0b0a; line-height: 0; }
-  .card .media img,
-  .card .media video {
+
+  .plugin { margin-top: 88px; text-align: center; }
+  .plugin .media { line-height: 0; }
+  .plugin .media img,
+  .plugin .media video {
     width: 100%;
     height: auto;
     display: block;
+    border-radius: 14px;
+    border: 1px solid #2e2a25;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   }
-  .card .media .framed {
-    max-height: 560px;
+  .plugin .media .framed {
+    max-height: 600px;
     object-fit: contain;
-    margin: 0 auto;
+    background: #0c0b0a;
   }
-  .card .body { padding: 20px 24px 24px; }
-  .card h2 { margin: 0 0 6px; font-size: 24px; }
-  .card .based { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #e8a33d; }
-  .card p { margin: 0; color: #b6ada0; }
-  section.signup { margin-top: 56px; }
-  section.signup h2 { font-size: 22px; margin: 0 0 6px; }
-  section.signup p { color: #a89f93; margin: 0 0 14px; }
-  .per-plugin { margin-top: 14px; font-size: 14px; color: #a89f93; }
-  .per-plugin a { color: #ece7df; }
+  .plugin h2 {
+    margin: 30px 0 4px;
+    font-size: 32px; font-weight: 800; letter-spacing: 0.01em;
+  }
+  .plugin .based {
+    margin: 0 0 8px;
+    font-size: 16px; font-weight: 600; color: #e8a33d;
+  }
+  .plugin p.desc { margin: 0 auto; max-width: 520px; color: #b6ada0; font-size: 17px; }
+  .rule {
+    width: 56px; height: 2px;
+    background: #e8a33d; opacity: 0.55;
+    margin: 76px auto 0;
+  }
+
+  section.signup { margin-top: 96px; text-align: center; }
+  section.signup h2 { font-size: 26px; margin: 0 0 8px; }
+  section.signup p { color: #a89f93; margin: 0 0 18px; }
+  section.signup form, section.signup .formkit-form { margin: 0 auto; }
+
   footer {
     border-top: 1px solid #2e2a25;
-    margin-top: 56px;
-    padding-top: 18px;
+    margin-top: 72px;
+    padding-top: 20px;
+    text-align: center;
     color: #77716a;
     font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 560px) {
+    main { padding-top: 56px; }
+    header h1 { font-size: 42px; }
+    .plugin { margin-top: 64px; }
   }
 </style>
 </head>
@@ -76,49 +99,45 @@
     <a class="download" href="RELEASE_URL">Download for Mac</a>
   </header>
 
-  <section class="stack">
-    <article class="card">
-      <div class="media">
-        <img src="assets/pa200.jpg" alt="PA-200 plugin face">
-      </div>
-      <div class="body">
-        <h2>PA-200</h2>
-        <p class="based">Based on the Peavey PA-200 reverb mixer.</p>
-        <p>Two input channels with EQ, spring reverb and tape echo.</p>
-      </div>
-    </article>
+  <article class="plugin">
+    <div class="media">
+      <img src="assets/pa200.jpg" alt="PA-200 plugin face">
+    </div>
+    <h2>PA-200</h2>
+    <p class="based">Based on the Peavey PA-200 reverb mixer.</p>
+    <p class="desc">Two input channels with EQ, spring reverb and tape echo.</p>
+  </article>
 
-    <article class="card">
-      <div class="media">
-        <img src="assets/dn1000.jpg" alt="DN1000 plugin face">
-      </div>
-      <div class="body">
-        <h2>DN1000</h2>
-        <p>A faithful recreation of the Yamaha PM1000 channel strip.</p>
-      </div>
-    </article>
+  <div class="rule"></div>
 
-    <article class="card">
-      <div class="media">
-        <img class="framed" src="assets/soundarc.jpg" alt="Sound Arc plugin face">
-      </div>
-      <div class="body">
-        <h2>Sound Arc</h2>
-        <p class="based">Based on a channel of the Soundcraft Series One recording console.</p>
-        <p>Input, EQ and the desk's own gain law.</p>
-      </div>
-    </article>
+  <article class="plugin">
+    <div class="media">
+      <img src="assets/dn1000.jpg" alt="DN1000 plugin face">
+    </div>
+    <h2>DN1000</h2>
+    <p class="desc">A faithful recreation of the Yamaha PM1000 channel strip.</p>
+  </article>
 
-    <article class="card">
-      <div class="media">
-        <img src="assets/eko.jpg" alt="EKO ComputeRhythm plugin face">
-      </div>
-      <div class="body">
-        <h2>EKO ComputeRhythm</h2>
-        <p>The 1972 EKO ComputeRhythm rhythm machine, modelled voice by voice, with the Museo unit's alternate voicing on a switch.</p>
-      </div>
-    </article>
-  </section>
+  <div class="rule"></div>
+
+  <article class="plugin">
+    <div class="media">
+      <img class="framed" src="assets/soundarc.jpg" alt="Sound Arc plugin face">
+    </div>
+    <h2>Sound Arc</h2>
+    <p class="based">Based on a channel of the Soundcraft Series One recording console.</p>
+    <p class="desc">Input, EQ and the desk's own gain law.</p>
+  </article>
+
+  <div class="rule"></div>
+
+  <article class="plugin">
+    <div class="media">
+      <img src="assets/eko.jpg" alt="EKO ComputeRhythm plugin face">
+    </div>
+    <h2>EKO ComputeRhythm</h2>
+    <p class="desc">The 1972 EKO ComputeRhythm rhythm machine, modelled voice by voice, with the Museo unit's alternate voicing on a switch.</p>
+  </article>
 
   <section class="signup" id="signup">
     <h2>Bitey Audio mailing list</h2>
