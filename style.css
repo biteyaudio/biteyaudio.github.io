@@ -62,11 +62,11 @@ header.hero .download { margin: 34px 0 4px; font-size: 17px; padding: 15px 32px;
 /* Hero media grid (front page) */
 .hero-media {
   margin-top: 48px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  display: grid; grid-template-columns: 1fr; gap: 14px;
 }
 .hero-media .cell { line-height: 0; }
 .hero-media img, .hero-media video {
-  width: 100%; height: 100%; object-fit: cover; display: block;
+  width: 100%; height: auto; display: block;
   border-radius: 14px; border: 1px solid #3A2C20;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
