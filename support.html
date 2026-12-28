@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Bitey Plugins</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="index.html">Bitey <span class="accent">Plugins</span></a>
+  <a class="navlink" href="index.html">Home</a>
+  <a class="navlink" href="store.html">Store</a>
+  <a class="navlink" href="support.html" aria-current="page">Support</a>
+  <a class="navlink" href="about.html">About</a>
+  <a class="navlink" href="contact.html">Contact</a>
+  <a class="download" href="store.html#download">Get the Download</a>
+</nav>
+<main>
+  <header class="pagehead">
+    <h1>Support</h1>
+    <p>Installing the plugins, system requirements, and answers to common questions.</p>
+  </header>
+
+  <div class="content">
+    <h2>System requirements</h2>
+    <ul>
+      <li><strong>Operating system:</strong> macOS 15.5 or later.</li>
+      <li><strong>Processor:</strong> universal — Apple Silicon and Intel.</li>
+      <li><strong>Formats:</strong> AU, VST3 and standalone, all in one combined installer.</li>
+      <li><strong>Installer:</strong> Bitey-Audio-Plugins-macOS.pkg, v1.0.0, 321 MB download. Installs all four plugins: PA-200, DN1000, Sound Arc and EKO ComputeRhythm.</li>
+    </ul>
+
+    <h2>Opening the installer</h2>
+    <p>macOS will try to get you to delete this installer. Don't — nothing is wrong with the file; it's just unsigned. Here is every click, in order.</p>
+    <ol>
+      <li><strong>When the box pops up, click Cancel.</strong> Opening the installer brings up a box offering to move it to the Trash. Never click Move to Trash — that deletes the installer and it can't be installed; you would have to download it again. Click Cancel. The box keeps coming back every time you open the file until you finish the steps below — that's expected, so keep clicking Cancel.</li>
+      <li><strong>Open System Settings.</strong> With the box closed, click the Apple menu at the top-left of the screen, then System Settings. In the sidebar, click Privacy &amp; Security.</li>
+      <li><strong>Click “Open Anyway”.</strong> Scroll all the way down to the Security section. You will see the installer's name with a note that it was blocked. Click Open Anyway beside it.</li>
+      <li><strong>Click “Open”.</strong> A confirmation box appears. Click Open, type your Mac password if it asks, and the installer runs. From then on it opens normally — no more warnings.</li>
+    </ol>
+
+    <section class="howto">
+      <img src="assets/install-instructions.png" alt="How to open the installer: four steps through the macOS Privacy and Security settings">
+    </section>
+
+    <h2>FAQ</h2>
+    <div class="faq">
+      <h3>Why does macOS warn me about the installer?</h3>
+      <p>The installer is unsigned, so macOS says it can't be opened because Apple cannot check it for malicious software, and that it was blocked from use because it is not from an identified developer. That is the warning the steps above work through — click Cancel, never Move to Trash, then Privacy &amp; Security → Open Anyway → Open.</p>
+
+      <h3>Where do the plugins install?</h3>
+      <p>The AU versions go to /Library/Audio/Plug-Ins/Components, the VST3 versions to /Library/Audio/Plug-Ins/VST3, and the standalone versions to /Applications.</p>
+
+      <h3>How are updates announced?</h3>
+      <p>Through the Bitey Plugins mailing list — release notices and updates, no other mail. Sign up on the <a href="store.html#download">Store page</a> to get the download and hear about updates.</p>
+
+      <h3>Still stuck?</h3>
+      <p>Open a support ticket below — include your macOS version, your DAW, and which plugin and format you are using.</p>
+    </div>
+
+    <h2>Open a support ticket</h2>
+    <p>Fill this in and press <strong>Send ticket</strong>. It opens your email app with the ticket already written out, addressed to us — just press send there. Nothing is stored on this website. You can also email us directly at <a href="mailto:biteyaudio@gmail.com">biteyaudio@gmail.com</a>.</p>
+
+    <form class="ticket" id="ticketForm">
+      <label>Your name
+        <input type="text" id="tName" autocomplete="name">
+      </label>
+      <label>Your email
+        <input type="email" id="tEmail" autocomplete="email" required>
+      </label>
+      <label>Plugin
+        <select id="tPlugin">
+          <option>PA-200</option>
+          <option>DN1000</option>
+          <option>Sound Arc</option>
+          <option>EKO ComputeRhythm</option>
+          <option>Installer / download</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Format
+        <select id="tFormat">
+          <option>AU</option>
+          <option>VST3</option>
+          <option>Standalone</option>
+          <option>Not sure</option>
+        </select>
+      </label>
+      <label>macOS version <span class="hint">(Apple menu → About This Mac)</span>
+        <input type="text" id="tMacos" placeholder="e.g. macOS 15.2">
+      </label>
+      <label>DAW and version
+        <input type="text" id="tDaw" placeholder="e.g. Logic Pro 11.1, Ableton Live 12, LUNA 1.8">
+      </label>
+      <label>What happened?
+        <textarea id="tBody" rows="6" required placeholder="What were you doing, and what went wrong? Error messages word for word help most."></textarea>
+      </label>
+      <label>Crash report <span class="hint">(optional — how to get it is below)</span>
+        <textarea id="tCrash" rows="6" placeholder="Paste the crash report here if your DAW crashed."></textarea>
+      </label>
+      <button type="submit" class="ticketbtn">Send ticket</button>
+    </form>
+
+    <h2>If your DAW crashed: send the crash report</h2>
+    <p>A crash report is the file macOS writes the moment an app crashes. It tells us exactly where the crash happened, and it is the single most useful thing you can send. It takes about a minute:</p>
+    <ol>
+      <li><strong>Open Console.</strong> Press ⌘+Space, type <strong>Console</strong>, and press Enter.</li>
+      <li><strong>Click “Crash Reports”</strong> in the left sidebar.</li>
+      <li><strong>Find the newest report for your DAW</strong> — the list is named by app and date, e.g. <em>Logic Pro-2026-12-28-091500.ips</em>. Pick the one from the time of your crash and click it.</li>
+      <li><strong>Copy it.</strong> Click anywhere in the report text, press ⌘+A to select all, then ⌘+C to copy.</li>
+      <li><strong>Paste it into the Crash report box above</strong> with ⌘+V, then send the ticket.</li>
+    </ol>
+    <p>No report in the list? The same files live in <strong>~/Library/Logs/DiagnosticReports</strong> in your home folder — open the newest one for your DAW in TextEdit, select all, copy, and paste it the same way. If the plugin fails to appear in your DAW instead of crashing, tell us the DAW and format in the ticket and skip the crash report.</p>
+  </div>
+
+  <footer>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="store.html">Store</a>
+      <a href="support.html">Support</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    Bitey Plugins
+  </footer>
+</main>
+<script>
+document.getElementById('ticketForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var plugin = v('tPlugin');
+  var subject = 'Support: ' + plugin + ' (' + v('tFormat') + ')';
+  var lines = [
+    'Name: ' + v('tName'),
+    'Email: ' + v('tEmail'),
+    'Plugin: ' + plugin,
+    'Format: ' + v('tFormat'),
+    'macOS: ' + v('tMacos'),
+    'DAW: ' + v('tDaw'),
+    '',
+    'What happened:',
+    v('tBody')
+  ];
+  var crash = v('tCrash');
+  if (crash) { lines.push('', 'Crash report:', crash); }
+  window.location.href = 'mailto:biteyaudio@gmail.com'
+    + '?subject=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(lines.join('\n'));
+});
+</script>
+</body>
+</html>
