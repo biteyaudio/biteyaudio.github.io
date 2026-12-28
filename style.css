@@ -71,7 +71,6 @@ header.hero .download { margin: 34px 0 4px; font-size: 17px; padding: 15px 32px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 .hero-media .cell.wide { grid-column: 1 / -1; }
-
 .hero-media .framed { width: 600px; max-width: 100%; margin: 0 auto; }
 .hero-media .cell.wide img, .hero-media .cell.wide video { height: auto; }
 
