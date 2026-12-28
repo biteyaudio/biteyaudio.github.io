@@ -1,0 +1,159 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 480px at 50% -120px, rgba(232, 163, 61, 0.13), rgba(232, 163, 61, 0) 70%),
+    #131110;
+  color: #ece7df;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #e8a33d; }
+
+/* Shared top nav */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+  padding: 14px 24px;
+  background: rgba(19, 17, 16, 0.94);
+  border-bottom: 1px solid #2e2a25;
+}
+.nav .brand {
+  font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em;
+  color: #ece7df; text-decoration: none; font-size: 19px; margin-right: auto;
+}
+.nav .brand .accent { color: #e8a33d; }
+.nav a.navlink { color: #b6ada0; text-decoration: none; font-size: 15px; font-weight: 600; }
+.nav a.navlink:hover, .nav a.navlink[aria-current="page"] { color: #e8a33d; }
+.download {
+  display: inline-block;
+  background: #e8a33d; color: #171310; text-decoration: none;
+  font-weight: 700; font-size: 16px;
+  padding: 11px 24px; border-radius: 10px;
+  box-shadow: 0 6px 28px rgba(232, 163, 61, 0.25);
+}
+.nav .download { padding: 9px 18px; font-size: 15px; }
+
+main { max-width: 920px; margin: 0 auto; padding: 64px 24px 80px; }
+main.wide { max-width: 1080px; }
+
+header.hero { text-align: center; }
+header.hero h1, header.pagehead h1 {
+  font-size: 58px; line-height: 1.05; margin: 0 0 14px;
+  font-weight: 800; letter-spacing: 0.01em; text-transform: uppercase;
+}
+header.pagehead { text-align: center; }
+header.pagehead h1 { font-size: 42px; }
+header.hero h1 .accent, header.pagehead h1 .accent { color: #e8a33d; }
+header.hero p, header.pagehead p { margin: 0 auto; max-width: 560px; color: #a89f93; font-size: 18px; }
+header.hero .download { margin: 34px 0 4px; font-size: 17px; padding: 15px 32px; }
+
+/* Hero media grid (front page) */
+.hero-media {
+  margin-top: 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.hero-media .cell { line-height: 0; }
+.hero-media img, .hero-media video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  border-radius: 14px; border: 1px solid #2e2a25;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.hero-media .cell.wide { grid-column: 1 / -1; }
+.hero-media .cell.wide img, .hero-media .cell.wide video { height: auto; }
+
+.intro { margin: 56px auto 0; max-width: 620px; text-align: center; color: #b6ada0; font-size: 17px; }
+.intro h2 { color: #ece7df; font-size: 26px; margin: 0 0 10px; }
+
+/* Teasers (front page) */
+.teasers { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 48px; }
+.teaser {
+  background: #1a1714; border: 1px solid #2e2a25; border-radius: 14px;
+  padding: 18px 18px 20px; text-align: left;
+}
+.teaser .media { line-height: 0; margin-bottom: 14px; }
+.teaser img, .teaser video {
+  width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #2e2a25;
+}
+.teaser h3 { margin: 0 0 4px; font-size: 22px; font-weight: 800; }
+.teaser h3 a { color: #ece7df; text-decoration: none; }
+.teaser .based { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: #e8a33d; }
+.teaser p { margin: 0; color: #b6ada0; font-size: 15.5px; }
+.teaser .more { display: inline-block; margin-top: 10px; font-weight: 600; text-decoration: none; }
+
+/* Plugin entries (plugins page) */
+.plugin { margin-top: 88px; text-align: center; }
+.plugin:first-of-type { margin-top: 56px; }
+.plugin .media { line-height: 0; }
+.plugin .media img, .plugin .media video {
+  width: 100%; height: auto; display: block;
+  border-radius: 14px; border: 1px solid #2e2a25;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.plugin .media .framed { max-height: 600px; object-fit: contain; background: #0c0b0a; }
+.plugin h2 { margin: 30px 0 4px; font-size: 32px; font-weight: 800; letter-spacing: 0.01em; }
+.plugin .based { margin: 0 0 8px; font-size: 16px; font-weight: 600; color: #e8a33d; }
+.plugin p.desc { margin: 0 auto; max-width: 520px; color: #b6ada0; font-size: 17px; }
+.plugin p.tech { margin: 16px auto 0; max-width: 560px; color: #a89f93; font-size: 15.5px; }
+.rule { width: 56px; height: 2px; background: #e8a33d; opacity: 0.55; margin: 76px auto 0; }
+
+/* Download / signup */
+section.signup { margin-top: 96px; text-align: center; }
+section.signup h2 { font-size: 26px; margin: 0 0 8px; }
+section.signup p { color: #a89f93; margin: 0 0 18px; }
+section.signup form, section.signup .formkit-form { margin: 0 auto; }
+section.signup .formkit-form .formkit-submit,
+section.signup .formkit-form .formkit-submit > span {
+  background: #e8a33d !important; color: #171310 !important; font-weight: 700 !important;
+}
+
+/* Content pages (support / about / contact) */
+.content { max-width: 680px; margin: 48px auto 0; }
+.content h2 { font-size: 24px; margin: 40px 0 8px; }
+.content h2:first-child { margin-top: 0; }
+.content p, .content li { color: #b6ada0; font-size: 16.5px; }
+.content ol, .content ul { padding-left: 22px; }
+.content li { margin-bottom: 8px; }
+.content strong { color: #ece7df; }
+section.howto { margin-top: 32px; }
+section.howto img {
+  width: 100%; height: auto; display: block;
+  border-radius: 14px; border: 1px solid #2e2a25;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.faq h3 { font-size: 18px; margin: 26px 0 4px; color: #ece7df; }
+.faq p { margin: 0; }
+
+footer {
+  border-top: 1px solid #2e2a25;
+  margin-top: 72px; padding-top: 20px;
+  text-align: center; color: #77716a; font-size: 13px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+footer nav { margin-bottom: 10px; letter-spacing: normal; text-transform: none; font-size: 14px; }
+footer nav a { color: #a89f93; text-decoration: none; margin: 0 8px; }
+
+@media (max-width: 560px) {
+  main { padding-top: 44px; }
+  header.hero h1 { font-size: 42px; }
+  header.pagehead h1 { font-size: 34px; }
+  .plugin { margin-top: 64px; }
+  .hero-media, .teasers { grid-template-columns: 1fr; }
+  .nav { gap: 16px; }
+}
+
+/* support ticket form */
+form.ticket { margin-top: 16px; }
+form.ticket label { display: block; margin-bottom: 14px; color: #ece7df; font-size: 15px; }
+form.ticket .hint { color: #b6ada0; font-size: 13px; }
+form.ticket input, form.ticket select, form.ticket textarea {
+  display: block; width: 100%; margin-top: 6px; padding: 10px 12px;
+  background: #17140f; color: #ece7df; border: 1px solid #3a352c; border-radius: 6px;
+  font: inherit; font-size: 15px; box-sizing: border-box;
+}
+form.ticket textarea { resize: vertical; }
+button.ticketbtn {
+  padding: 12px 22px; background: #e8a33d; color: #171310; border: 0; border-radius: 6px;
+  font: inherit; font-weight: 700; cursor: pointer;
+}
