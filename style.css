@@ -18,6 +18,7 @@ a { color: #E08A2E; }
   padding: 14px 24px;
   background: rgba(28, 20, 16, 0.94);
   border-bottom: 1px solid #3A2C20;
+  text-transform: lowercase;
 }
 .nav .brand {
   font-weight: 800; letter-spacing: -0.02em;
