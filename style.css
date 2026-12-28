@@ -13,11 +13,11 @@ a { color: #E08A2E; }
    cropped by the viewport so every page frames it the same way */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -2;
-  background: url("assets/wall2.jpg") center top / 50% auto repeat;
+  background: url("assets/wall3.jpg") center top / 130vw auto repeat;
 }
 body::after {
   content: ""; position: fixed; inset: 0; z-index: -1;
-  background: rgba(28, 20, 16, 0.75);
+  background: rgba(28, 20, 16, 0.60);
 }
 
 /* Shared top nav */
