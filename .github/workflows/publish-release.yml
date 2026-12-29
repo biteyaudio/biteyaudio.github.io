@@ -1,0 +1,43 @@
+name: Publish v1.0.1 release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified v1.0.1 package from build run 21
+        uses: actions/download-artifact@v4
+        with:
+          name: Bitey-Audio-Plugins-macOS.pkg
+          run-id: 52417446111
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist
+
+      - name: Verify package hash
+        run: |
+          ls -l dist
+          echo "6e4b83f5c536e582f95413d650e8f49b17541ee95f641af246af5534878578dc  dist/Bitey-Audio-Plugins-macOS.pkg" | sha256sum -c -
+
+      - name: Write release notes
+        run: |
+          cat > notes.md <<'EOF'
+          One installer for Mac (AU, VST3 and standalone, universal for Apple Silicon and Intel): PA-200 0.3.3.7, DN1000 0.1.0, Sound Arc 0.1.3, EKO ComputeRhythm 0.1.0. v1.0.1: the installer now runs on macOS 11.0 or later (v1.0.0 required macOS 15.5). The plugins themselves are unchanged.
+
+          The installer is not yet signed with Apple, so macOS will warn you when you first open it — it may even offer to move it to the Trash. Don't: click Cancel, never "Move to Trash." That message only means unsigned; nothing is wrong with the file. Then open System Settings → Privacy & Security, scroll down, click "Open Anyway" beside the blocked installer, and confirm "Open." Step-by-step picture at the bottom of https://biteyaudio.github.io/
+          EOF
+
+      - name: Create release v1.0.1 with the package attached
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.0.1 \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "v1.0.1" \
+            --notes-file notes.md \
+            dist/Bitey-Audio-Plugins-macOS.pkg
