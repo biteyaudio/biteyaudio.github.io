@@ -60,7 +60,7 @@
     <h2 id="ticket">Open a support ticket</h2>
     <p>Fill this in and press <strong>Send ticket</strong> — it comes straight to us from this page, no email app needed. Nothing is stored on this website. You can also email us directly at <a href="mailto:biteyaudio@gmail.com">biteyaudio@gmail.com</a>.</p>
 
-    <form class="ticket" id="ticketForm" action="https://script.google.com/macros/s/AKfycbx1I3duKZVH2_EtjJk3V39CQ9bxrfW2iSBKDam1GGVFZJFazgAcEyeLTByQ_aOt3GwN/exec" method="POST">
+    <form class="ticket" id="ticketForm" novalidate>
       <label>Your name
         <input type="text" id="tName" name="name" autocomplete="name">
       </label>
@@ -128,9 +128,33 @@
 </html>
 
 <script>
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx1I3duKZVH2_EtjJk3V39CQ9bxrfW2iSBKDam1GGVFZJFazgAcEyeLTByQ_aOt3GwN/exec';
+var form = document.getElementById('ticketForm');
+var note = document.getElementById('ticketNote');
 if (new URLSearchParams(window.location.search).get('sent') === '1') {
-  var note = document.getElementById('ticketNote');
   note.style.display = 'block';
   note.textContent = 'Ticket sent — thank you. We reply to the email address you gave.';
 }
+form.addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  var btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  note.style.display = 'none';
+  fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+    .then(function () {
+      note.style.display = 'block';
+      note.textContent = 'Ticket sent — thank you. We reply to the email address you gave.';
+      form.reset();
+    })
+    .catch(function () {
+      note.style.display = 'block';
+      note.textContent = 'The form could not send just now — please email us directly at biteyaudio@gmail.com.';
+    })
+    .finally(function () {
+      btn.disabled = false;
+      btn.textContent = 'Send ticket';
+    });
+});
 </script>
