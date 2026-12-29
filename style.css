@@ -175,3 +175,5 @@ button.ticketbtn {
   padding: 12px 22px; background: #E08A2E; color: #1C1410; border: 0; border-radius: 6px;
   font: inherit; font-weight: 700; cursor: pointer;
 }
+
+.sentnote { border: 1px solid #E08A2E; padding: 10px 14px; color: #F6F0E1; background: rgba(224, 138, 46, 0.12); }

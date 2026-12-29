@@ -57,18 +57,22 @@
       <p>Open a support ticket below — include your macOS version, your DAW, and which plugin and format you are using.</p>
     </div>
 
-    <h2>Open a support ticket</h2>
-    <p>Fill this in and press <strong>Send ticket</strong>. It opens your email app with the ticket already written out, addressed to us — just press send there. Nothing is stored on this website. You can also email us directly at <a href="mailto:biteyaudio@gmail.com">biteyaudio@gmail.com</a>.</p>
+    <h2 id="ticket">Open a support ticket</h2>
+    <p>Fill this in and press <strong>Send ticket</strong> — it comes straight to us from this page, no email app needed. Nothing is stored on this website. You can also email us directly at <a href="mailto:biteyaudio@gmail.com">biteyaudio@gmail.com</a>.</p>
 
-    <form class="ticket" id="ticketForm">
+    <form class="ticket" id="ticketForm" action="https://formsubmit.co/biteyaudio@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Support ticket — biteyaudio.github.io">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://biteyaudio.github.io/support.html?sent=1#ticket">
       <label>Your name
-        <input type="text" id="tName" autocomplete="name">
+        <input type="text" id="tName" name="name" autocomplete="name">
       </label>
       <label>Your email
-        <input type="email" id="tEmail" autocomplete="email" required>
+        <input type="email" id="tEmail" name="email" autocomplete="email" required>
       </label>
       <label>Plugin
-        <select id="tPlugin">
+        <select id="tPlugin" name="plugin">
           <option>PA-200</option>
           <option>DN1000</option>
           <option>Sound Arc</option>
@@ -78,7 +82,7 @@
         </select>
       </label>
       <label>Format
-        <select id="tFormat">
+        <select id="tFormat" name="format">
           <option>AU</option>
           <option>VST3</option>
           <option>Standalone</option>
@@ -86,16 +90,16 @@
         </select>
       </label>
       <label>macOS version <span class="hint">(Apple menu → About This Mac)</span>
-        <input type="text" id="tMacos" placeholder="e.g. macOS 15.2">
+        <input type="text" id="tMacos" name="macos_version" placeholder="e.g. macOS 15.2">
       </label>
       <label>DAW and version
-        <input type="text" id="tDaw" placeholder="e.g. Logic Pro 11.1, Ableton Live 12, LUNA 1.8">
+        <input type="text" id="tDaw" name="daw" placeholder="e.g. Logic Pro 11.1, Ableton Live 12, LUNA 1.8">
       </label>
       <label>What happened?
-        <textarea id="tBody" rows="6" required placeholder="What were you doing, and what went wrong? Error messages word for word help most."></textarea>
+        <textarea id="tBody" name="what_happened" rows="6" required placeholder="What were you doing, and what went wrong? Error messages word for word help most."></textarea>
       </label>
       <label>Crash report <span class="hint">(optional — how to get it is below)</span>
-        <textarea id="tCrash" rows="6" placeholder="Paste the crash report here if your DAW crashed."></textarea>
+        <textarea id="tCrash" name="crash_report" rows="6" placeholder="Paste the crash report here if your DAW crashed."></textarea>
       </label>
       <button type="submit" class="ticketbtn">Send ticket</button>
     </form>
@@ -122,28 +126,13 @@
   </footer>
 </main>
 <script>
-document.getElementById('ticketForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-  var plugin = v('tPlugin');
-  var subject = 'Support: ' + plugin + ' (' + v('tFormat') + ')';
-  var lines = [
-    'Name: ' + v('tName'),
-    'Email: ' + v('tEmail'),
-    'Plugin: ' + plugin,
-    'Format: ' + v('tFormat'),
-    'macOS: ' + v('tMacos'),
-    'DAW: ' + v('tDaw'),
-    '',
-    'What happened:',
-    v('tBody')
-  ];
-  var crash = v('tCrash');
-  if (crash) { lines.push('', 'Crash report:', crash); }
-  window.location.href = 'mailto:biteyaudio@gmail.com'
-    + '?subject=' + encodeURIComponent(subject)
-    + '&body=' + encodeURIComponent(lines.join('\n'));
-});
+if (new URLSearchParams(window.location.search).get('sent') === '1') {
+  var note = document.createElement('p');
+  note.className = 'sentnote';
+  note.textContent = 'Ticket sent — thank you. We reply to the email address you gave.';
+  var form = document.getElementById('ticketForm');
+  form.parentNode.insertBefore(note, form);
+}
 </script>
 </body>
 </html>
